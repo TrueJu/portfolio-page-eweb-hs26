@@ -1,0 +1,110 @@
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: var(--pad-inline);
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--text);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-block-end: 1px solid var(--line);
+}
+
+.topbar__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding: 0.5rem var(--pad-inline);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: inherit;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.site-nav {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.site-nav a {
+  padding-block: 0.5rem;
+  color: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border-block-end: 2px solid transparent;
+}
+
+.site-nav a:hover {
+  border-block-end-color: var(--accent);
+}
+
+.section {
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--pad-inline);
+  padding-block-end: var(--gap-xl);
+}
+
+.block-head {
+  display: grid;
+  gap: var(--gap-sm);
+  margin-block-end: var(--gap-lg);
+}
+
+.block-head p {
+  color: var(--muted-ink);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding: var(--gap-md) var(--pad-inline) var(--gap-lg);
+  border-block-start: 1px solid var(--line);
+  color: var(--muted-ink);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 44rem) {
+  .topbar__row {
+    grid-template-columns: 1fr auto auto;
+    gap: 1.75rem;
+  }
+
+  .site-nav {
+    grid-column: auto;
+    grid-row: auto;
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .block-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem;
+    align-items: baseline;
+  }
+}

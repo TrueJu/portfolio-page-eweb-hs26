@@ -1,0 +1,75 @@
+/* The scene stays dark at the bottom in both themes, so the text on it is always light. */
+.hero {
+  --deep: #08323b;
+
+  position: relative;
+  margin-bottom: var(--gap-xl);
+  background: var(--deep);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .hero {
+  --deep: #04161c;
+}
+
+.hero__content {
+  position: relative;
+  display: grid;
+  gap: var(--gap-lg);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--gap-sm) var(--pad-inline) var(--gap-lg);
+}
+
+.hero__text {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  font-size: 1.125rem;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+}
+
+.hero .button {
+  border-color: rgb(255 255 255 / 75%);
+  color: #ffffff;
+}
+
+.hero .button:hover,
+.hero .button--accent {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #08323b;
+}
+
+.hero .button--accent:hover {
+  background: var(--highlight);
+  border-color: var(--highlight);
+}
+
+.hero :focus-visible {
+  box-shadow: 0 0 0 2px #04161c;
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    display: grid;
+    align-items: end;
+    min-height: min(100svh - 4rem, 54rem);
+  }
+
+  .hero__content {
+    grid-template-columns: minmax(0, 34rem) minmax(0, 27rem);
+    justify-content: space-between;
+    align-items: end;
+    width: 100%;
+    padding-block: var(--gap-xl) 3rem;
+  }
+}

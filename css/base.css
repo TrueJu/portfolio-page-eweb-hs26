@@ -1,0 +1,140 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../fonts/schibsted-grotesk.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+
+  /* Spacing and layout */
+  --gap-sm: 0.75rem;
+  --gap-md: 1.5rem;
+  --gap-lg: clamp(2rem, 5vw, 3.5rem);
+  --gap-xl: clamp(4rem, 10vw, 7.5rem);
+  --container-max: 70rem;
+  --pad-inline: clamp(1.125rem, 5vw, 3rem);
+  --corner: 6px;
+
+  /* Surface and ink palette */
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --text: #123036;
+  --muted-ink: #4d666b;
+  --line: #cfdad8;
+  --accent: #0d6270;
+  --accent-text: #ffffff;
+  --highlight: #f2c230;
+  --error: #b3261e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f1f23;
+  --surface: #14262b;
+  --text: #e6efee;
+  --muted-ink: #a3b8ba;
+  --line: #2c4349;
+  --accent: #7fccd6;
+  --accent-text: #0f1f23;
+  --highlight: #f2c230;
+  --error: #ff9d94;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 1.0625rem / 1.6 var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  font-weight: 750;
+  letter-spacing: -0.018em;
+}
+
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+p {
+  max-width: 62ch;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--text);
+}

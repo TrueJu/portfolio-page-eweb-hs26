@@ -1,0 +1,34 @@
+.timeline li {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.timeline__time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__place {
+  color: var(--muted-ink);
+}
+
+@media (min-width: 44rem) {
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 2rem;
+  }
+
+  .timeline li > :not(.timeline__time) {
+    grid-column: 2;
+  }
+
+  .timeline__time {
+    grid-row: 1;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
