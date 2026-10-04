@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/career.css">
   <script src="js/theme.js"></script>
+  <script src="js/main.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -37,10 +38,29 @@
 
   <main id="inhalt">
     <section class="hero" id="top">
+      <div class="hero__scene" data-sorter-stage role="img" aria-label="Säulen, die sich der Grösse nach sortieren"></div>
       <div class="hero__content">
         <div class="hero__text">
           <h1>Ich plane Projekte und programmiere sie auch.</h1>
           <p class="hero__lead">Ich bin Julien Widmer. Seit 2021 baue ich mit Widmer Webseiten Websites für Kunden, daneben studiere ich Digital Business &amp; AI an der Berner Fachhochschule.</p>
+        </div>
+        <div class="sorter" role="group" aria-label="Sortieranimation steuern">
+          <div class="sorter__controls">
+            <label class="field-inline">
+              <span>Algorithmus</span>
+              <select data-sorter-algorithm>
+                <option value="bubble">Bubble Sort</option>
+                <option value="insertion">Insertion Sort</option>
+                <option value="quick">Quicksort</option>
+              </select>
+            </label>
+            <button class="button button--small" type="button" data-sorter-toggle>Start</button>
+            <button class="button button--small" type="button" data-sorter-shuffle>Neu mischen</button>
+          </div>
+          <p class="sorter__stats">
+            <span><b data-sorter-comparisons>0</b> Vergleiche</span>
+            <span><b data-sorter-swaps>0</b> Vertauschungen</span>
+          </p>
         </div>
       </div>
     </section>

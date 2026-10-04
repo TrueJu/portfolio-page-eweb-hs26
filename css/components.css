@@ -46,3 +46,20 @@
 .mode-switch:hover {
   color: var(--accent);
 }
+
+.field-inline > span {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--muted-ink);
+  border-radius: var(--corner);
+}

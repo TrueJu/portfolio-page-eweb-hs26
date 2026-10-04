@@ -12,6 +12,26 @@
   --deep: #04161c;
 }
 
+.hero__scene {
+  position: relative;
+  height: clamp(17rem, 48svh, 26rem);
+  overflow: hidden;
+  background: linear-gradient(#7fb4bd, #f4dfb8 46%, var(--deep) 47%);
+}
+
+:root[data-theme="dark"] .hero__scene {
+  background: linear-gradient(#050f16, #1f5560 46%, var(--deep) 47%);
+}
+
+.hero__scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, var(--deep));
+  pointer-events: none;
+}
+
 .hero__content {
   position: relative;
   display: grid;
@@ -58,11 +78,80 @@
   box-shadow: 0 0 0 2px #04161c;
 }
 
+.sorter__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--gap-sm);
+}
+
+.sorter__controls select {
+  background: #08323b;
+  border-color: rgb(255 255 255 / 75%);
+  color: #ffffff;
+}
+
+.field-inline {
+  flex: 1 1 9rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.sorter__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: var(--gap-sm);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sorter__plot {
+  position: absolute;
+  inset: auto 0 0;
+  width: min(100% - 2 * var(--pad-inline), 36rem);
+  height: 70%;
+  margin-inline: auto;
+}
+
+.sorter__bar {
+  fill: #d9e4e0;
+}
+
+.sorter__bar--active {
+  fill: #ff8f3c;
+}
+
+.sorter__bar--done {
+  fill: #f2c230;
+}
+
 @media (min-width: 60rem) {
   .hero {
     display: grid;
     align-items: end;
     min-height: min(100svh - 4rem, 54rem);
+  }
+
+  .hero__scene {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .hero__scene::after {
+    inset: 0;
+    height: auto;
+    background:
+      linear-gradient(to top, rgb(4 28 34 / 85%), transparent 50%),
+      linear-gradient(
+        to right,
+        rgb(4 28 34 / 66%),
+        rgb(4 28 34 / 62%) calc(50% - 14rem),
+        rgb(4 28 34 / 34%) calc(50% + 2rem),
+        rgb(4 28 34 / 10%) calc(50% + 14rem),
+        transparent calc(50% + 24rem)
+      );
   }
 
   .hero__content {
@@ -71,5 +160,10 @@
     align-items: end;
     width: 100%;
     padding-block: var(--gap-xl) 3rem;
+  }
+
+  .sorter__plot {
+    inset: auto var(--pad-inline) 34% auto;
+    height: 45%;
   }
 }
