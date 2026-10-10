@@ -1,0 +1,46 @@
+[
+  {
+    "repo": "sorting_visualization",
+    "title": "Sortieralgorithmen zum Zuschauen",
+    "context": "Eigenprojekt, 2022",
+    "tech": ["React", "TypeScript", "Vite", "Tailwind"],
+    "text": "Ich wollte React und TypeScript vertiefen und dabei etwas bauen, das anderen beim Lernen hilft. Die Animation war schwieriger als die Algorithmen selbst. Dafür habe ich sie erst dadurch richtig verstanden.",
+    "better": "Die Logik klarer aufteilen und den Code besser kommentieren.",
+    "demo": null
+  },
+  {
+    "repo": "neural_network_from_scratch",
+    "title": "Neuronales Netz ohne Framework",
+    "context": "Eigenprojekt",
+    "tech": ["JavaScript", "Node.js"],
+    "text": "Matrizen, Training und Rückpropagation selbst geschrieben, um zu sehen, was Bibliotheken wie TensorFlow abnehmen. Beim Lernen von XOR sank der Fehler nach 500 000 Epochen auf unter 1 %.",
+    "better": "Die Fehler in der Rückpropagation beheben und den Code so umbauen, dass auch grössere Netze gehen.",
+    "demo": null
+  },
+  {
+    "repo": "assembly",
+    "title": "Bubble Sort in x86-Assembly",
+    "context": "Eigenprojekt, 2024",
+    "tech": ["Assembly", "NASM"],
+    "text": "Das Programm liest eine Zahlenreihe ein und gibt sie sortiert aus, ganz ohne Hochsprache. Gelernt habe ich vor allem mit der Intel-Dokumentation und dem GNU-Debugger.",
+    "better": "Das Programm effizienter schreiben.",
+    "demo": null
+  },
+  {
+    "repo": "Image_optimizer_for_websites",
+    "title": "Bildoptimierung für Websites",
+    "context": "Werkzeug für Kundenprojekte, 2022",
+    "tech": ["JavaScript", "Node.js", "sharp"],
+    "text": "Ein Kommandozeilen-Tool, das ganze Bildordner verkleinert, nach WebP umwandelt und am Schluss zeigt, wie viel Speicher gespart wurde. Es spart mir Zeit bei Seiten, für die es kein passendes Plugin gibt.",
+    "better": "Mehr Einstellungen einbauen, damit es auch für grössere Projekte reicht.",
+    "demo": null
+  },
+  {
+    "repo": "conway-s_game_of_life",
+    "title": "Game of Life",
+    "context": "Eigenprojekt, 2020",
+    "tech": ["JavaScript", "HTML"],
+    "text": "Eigentlich wollte ich einen Perlin-Noise-Generator schreiben, dafür reichte mein Wissen noch nicht. Also wurde es Conways Simulation. Den Generator habe ich Jahre später nachgeholt.",
+    "demo": "https://trueju.github.io/conway-s_game_of_life/"
+  }
+]

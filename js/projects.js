@@ -1,0 +1,47 @@
+import { el } from './dom.js';
+
+const PROFILE = 'https://github.com/TrueJu';
+
+export async function initProjects(root) {
+  let projects;
+  try {
+    const response = await fetch('data/projects.json');
+    if (!response.ok) throw new Error(`projects.json: ${response.status}`);
+    projects = await response.json();
+  } catch (error) {
+    console.error(error);
+    root.replaceChildren(
+      el('p', { class: 'status' }, 'Die Projekte konnten nicht geladen werden. Sie sind auch auf ',
+        el('a', { href: PROFILE }, 'GitHub'), '.'),
+    );
+    return;
+  }
+
+  root.replaceChildren(...projects.map(renderProject));
+}
+
+function renderProject(project) {
+  const titleId = `projekt-${project.repo}`;
+
+  return el('article', { class: 'project', 'aria-labelledby': titleId },
+    el('header', { class: 'project__header' },
+      el('h3', { id: titleId }, project.title),
+      el('p', { class: 'project__context' }, project.context),
+    ),
+    el('div', { class: 'project__body' },
+      el('p', {}, project.text),
+      project.better
+        ? el('p', { class: 'project__better' }, el('b', {}, 'Heute anders: '), project.better)
+        : null,
+    ),
+    el('footer', { class: 'project__footer' },
+      el('ul', { class: 'tags', 'aria-label': 'Technologien' }, ...project.tech.map((name) => el('li', {}, name))),
+      el('p', { class: 'project__links' },
+        project.demo
+          ? el('a', { href: project.demo, 'aria-label': `${project.title} ausprobieren` }, 'Ausprobieren')
+          : null,
+        el('a', { href: `${PROFILE}/${project.repo}`, 'aria-label': `Code von ${project.title}` }, 'Code'),
+      ),
+    ),
+  );
+}
