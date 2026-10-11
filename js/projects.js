@@ -1,8 +1,9 @@
 import { el } from './dom.js';
+import { formatMonth } from './format.js';
 
 const PROFILE = 'https://github.com/TrueJu';
 
-export async function initProjects(root) {
+export async function initProjects(root, reposPromise) {
   let projects;
   try {
     const response = await fetch('data/projects.json');
@@ -18,6 +19,13 @@ export async function initProjects(root) {
   }
 
   root.replaceChildren(...projects.map(renderProject));
+
+  // The texts are ours and show right away, the date follows from GitHub.
+  const { repos } = await reposPromise;
+  for (const repo of repos) {
+    const slot = root.querySelector(`[data-updated="${CSS.escape(repo.name)}"]`);
+    if (slot) slot.textContent = `Zuletzt geändert: ${formatMonth(repo.pushedAt)}`;
+  }
 }
 
 function renderProject(project) {
@@ -42,6 +50,7 @@ function renderProject(project) {
           : null,
         el('a', { href: `${PROFILE}/${project.repo}`, 'aria-label': `Code von ${project.title}` }, 'Code'),
       ),
+      el('p', { class: 'project__updated', 'data-updated': project.repo }),
     ),
   );
 }

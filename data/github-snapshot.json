@@ -1,0 +1,127 @@
+{
+  "fetchedAt": 1791731640000,
+  "repos": [
+    {
+      "name": "assembly",
+      "description": "",
+      "url": "https://github.com/TrueJu/assembly",
+      "homepage": null,
+      "createdAt": "2024-10-08T21:31:17Z",
+      "pushedAt": "2025-05-19T20:07:25Z",
+      "languages": {
+        "Assembly": 14474
+      },
+      "mainLanguage": "Assembly",
+      "bytes": 14474
+    },
+    {
+      "name": "Astar_pathfinder",
+      "description": "A* Pathfinder in NodeJS",
+      "url": "https://github.com/TrueJu/Astar_pathfinder",
+      "homepage": null,
+      "createdAt": "2020-01-19T17:25:03Z",
+      "pushedAt": "2022-11-17T08:40:59Z",
+      "languages": {
+        "JavaScript": 5532
+      },
+      "mainLanguage": "JavaScript",
+      "bytes": 5532
+    },
+    {
+      "name": "conway-s_game_of_life",
+      "description": "Conway's Game of life in JavaScript",
+      "url": "https://github.com/TrueJu/conway-s_game_of_life",
+      "homepage": null,
+      "createdAt": "2020-02-09T23:47:49Z",
+      "pushedAt": "2022-11-17T08:27:27Z",
+      "languages": {
+        "JavaScript": 4580,
+        "HTML": 765
+      },
+      "mainLanguage": "JavaScript",
+      "bytes": 5345
+    },
+    {
+      "name": "gedcom-parser",
+      "description": "",
+      "url": "https://github.com/TrueJu/gedcom-parser",
+      "homepage": null,
+      "createdAt": "2022-12-28T12:26:15Z",
+      "pushedAt": "2022-12-30T12:48:06Z",
+      "languages": {
+        "JavaScript": 6686,
+        "TypeScript": 2977
+      },
+      "mainLanguage": "JavaScript",
+      "bytes": 9663
+    },
+    {
+      "name": "hash_table",
+      "description": "Implementation of a hash table in python",
+      "url": "https://github.com/TrueJu/hash_table",
+      "homepage": null,
+      "createdAt": "2020-04-04T13:47:54Z",
+      "pushedAt": "2020-04-04T13:49:42Z",
+      "languages": {
+        "Python": 3790
+      },
+      "mainLanguage": "Python",
+      "bytes": 3790
+    },
+    {
+      "name": "Image_optimizer_for_websites",
+      "description": "Reduce image file sizes by compressing them. Convert image files to .webp format for better performance on the web",
+      "url": "https://github.com/TrueJu/Image_optimizer_for_websites",
+      "homepage": null,
+      "createdAt": "2022-12-13T00:26:49Z",
+      "pushedAt": "2022-12-16T06:40:46Z",
+      "languages": {
+        "JavaScript": 18430
+      },
+      "mainLanguage": "JavaScript",
+      "bytes": 18430
+    },
+    {
+      "name": "neural_network_from_scratch",
+      "description": "Neural Network from scratch in JavaScript - Without any libraries used",
+      "url": "https://github.com/TrueJu/neural_network_from_scratch",
+      "homepage": null,
+      "createdAt": "2019-12-30T20:34:26Z",
+      "pushedAt": "2025-10-15T16:52:53Z",
+      "languages": {
+        "JavaScript": 8276
+      },
+      "mainLanguage": "JavaScript",
+      "bytes": 8276
+    },
+    {
+      "name": "new_programming_language_in_javascript",
+      "description": "A programming language based on JavaScript. ",
+      "url": "https://github.com/TrueJu/new_programming_language_in_javascript",
+      "homepage": null,
+      "createdAt": "2020-02-11T16:49:33Z",
+      "pushedAt": "2022-11-17T08:32:00Z",
+      "languages": {
+        "JavaScript": 5959
+      },
+      "mainLanguage": "JavaScript",
+      "bytes": 5959
+    },
+    {
+      "name": "sorting_visualization",
+      "description": "Learn everything you need to know about sorting algorithms by interactively playing animations. Source code in different languages & usecases are included.",
+      "url": "https://github.com/TrueJu/sorting_visualization",
+      "homepage": "https://trueju.github.io/sorting_visualization/dist/index.html",
+      "createdAt": "2022-11-09T02:49:03Z",
+      "pushedAt": "2022-12-23T20:31:33Z",
+      "languages": {
+        "TypeScript": 193086,
+        "CSS": 2999,
+        "JavaScript": 2151,
+        "HTML": 476
+      },
+      "mainLanguage": "TypeScript",
+      "bytes": 198712
+    }
+  ]
+}
