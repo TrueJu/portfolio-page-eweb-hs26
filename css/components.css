@@ -47,6 +47,13 @@
   color: var(--accent);
 }
 
+.field {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.field > label,
 .field-inline > span {
   font-size: 0.9375rem;
   font-weight: 600;
@@ -64,6 +71,31 @@ textarea {
   border-radius: var(--corner);
 }
 
+::placeholder {
+  color: var(--muted-ink);
+  opacity: 1;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+.field__msg {
+  color: var(--error);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.field__msg:empty {
+  display: none;
+}
+
+.field__hint,
 .status {
   color: var(--muted-ink);
   font-size: 0.9375rem;

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/career.css">
+  <link rel="stylesheet" href="css/contact.css">
   <script src="js/theme.js"></script>
   <script src="js/main.js" type="module"></script>
 </head>
@@ -27,6 +28,7 @@
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="#projekte">Projekte</a>
         <a href="#werdegang">Werdegang</a>
+        <a href="#kontakt">Kontakt</a>
       </nav>
       <button class="mode-switch" type="button" data-mode-switch aria-label="Zu dunklem Modus wechseln">
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
@@ -46,6 +48,7 @@
           <p class="hero__lead">Ich bin Julien Widmer. Seit 2021 baue ich mit Widmer Webseiten Websites für Kunden, daneben studiere ich Digital Business &amp; AI an der Berner Fachhochschule.</p>
           <p class="hero__cta">
             <a class="button button--accent" href="#projekte">Projekte ansehen</a>
+            <a class="button" href="#kontakt">Nachricht schreiben</a>
           </p>
         </div>
         <div class="sorter" role="group" aria-label="Sortieranimation steuern">
@@ -121,6 +124,38 @@
           <p>Nebenbei VBA gelernt und Abläufe automatisiert. Mein Bestelltool senkte den Aufwand für interne Bestellungen um 25&nbsp;%.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="section" id="kontakt" aria-labelledby="heading-contact">
+      <header class="block-head">
+        <h2 id="heading-contact">Kontakt</h2>
+        <p>Das Formular öffnet dein Mailprogramm mit der fertigen Nachricht. Es wird nichts auf einem Server gespeichert. Du findest mich auch auf <a href="https://www.linkedin.com/in/julien-laurent-widmer/">LinkedIn</a>.</p>
+      </header>
+      <div class="contact-grid">
+        <!-- method="dialog": without JavaScript the button does nothing, instead of sending the text in the URL -->
+        <form class="contact" data-inquiry-form method="dialog" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-msg">
+            <p class="field__msg" id="name-msg"></p>
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-msg">
+            <p class="field__msg" id="email-msg"></p>
+          </div>
+          <div class="field field--span-all">
+            <label for="message">Nachricht</label>
+            <textarea id="message" name="message" rows="6" maxlength="1500" required aria-describedby="message-msg message-count"></textarea>
+            <p class="field__msg" id="message-msg"></p>
+            <p class="field__hint" id="message-count" data-char-count>0 von 1500 Zeichen</p>
+          </div>
+          <div class="contact__actions">
+            <button class="button button--accent" type="submit">Im Mailprogramm öffnen</button>
+            <p class="status" data-inquiry-feedback role="status"></p>
+          </div>
+        </form>
+      </div>
     </section>
   </main>
 
