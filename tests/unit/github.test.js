@@ -68,6 +68,21 @@ test('rate limit: old cache first, snapshot without a cache', async () => {
   assert.equal((await loadRepos({ now: START + 7 * HOUR })).source, 'stale');
 });
 
+test('a request that never gets an answer is given up', async (t) => {
+  t.mock.method(AbortSignal, 'timeout', () => {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(new Error('timeout')), 1);
+    return controller.signal;
+  });
+  const answer = globalThis.fetch;
+  globalThis.fetch = (url, options) => (url.startsWith('data/')
+    ? answer(url)
+    : new Promise((_, reject) => {
+      options?.signal?.addEventListener('abort', () => reject(options.signal.reason));
+    }));
+  assert.equal((await loadRepos({ now: START })).source, 'snapshot');
+});
+
 test('next page from the link header', () => {
   assert.equal(nextPage('<https://x/?page=1>; rel="prev", <https://x/?page=3>; rel="next"'), 'https://x/?page=3');
   assert.equal(nextPage('<https://x/?page=1>; rel="first"'), null);

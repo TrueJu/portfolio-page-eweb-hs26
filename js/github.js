@@ -3,6 +3,7 @@ const USER = 'TrueJu';
 const CACHE_KEY = 'github-repos-v1';
 const CACHE_TTL = 6 * 60 * 60 * 1000;
 const PARALLEL_REQUESTS = 4;
+const REQUEST_TIMEOUT = 8000;
 
 // Returns { repos, fetchedAt, source }. Without a token GitHub allows 60 requests
 // per hour and IP, so we ask as little as possible:
@@ -79,7 +80,7 @@ export function nextPage(linkHeader) {
 }
 
 async function getJson(url) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT) });
   if (!response.ok) throw new Error(`${response.status} for ${url}`);
   return { data: await response.json(), link: response.headers.get('link') };
 }
