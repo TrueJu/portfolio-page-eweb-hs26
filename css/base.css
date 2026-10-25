@@ -54,6 +54,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Two-row mobile header height; narrowed to 5rem at 44rem breakpoint. */
+  scroll-padding-top: 7.5rem;
   -webkit-text-size-adjust: 100%;
 }
 

@@ -152,6 +152,10 @@ textarea {
   font-weight: 600;
 }
 
+.project__links a {
+  padding-block: 0.5625rem;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
