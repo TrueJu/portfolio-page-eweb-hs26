@@ -38,6 +38,9 @@ export function mountContactForm(formEl) {
     }
   });
 
+  // Browsers may repopulate form state via bfcache without firing input events.
+  window.addEventListener('pageshow', refreshCounter);
+
   formEl.addEventListener('submit', (event) => {
     event.preventDefault();
     const failedKeys = fields.filter((key) => !refreshFieldError(key));
@@ -49,5 +52,6 @@ export function mountContactForm(formEl) {
 
     const entries = Object.fromEntries(new FormData(formEl));
     window.location.href = mailtoLink(TARGET_ADDRESS, entries);
+    feedbackEl.textContent = `Kein Mailprogramm gestartet? Du erreichst mich direkt unter ${TARGET_ADDRESS}.`;
   });
 }
