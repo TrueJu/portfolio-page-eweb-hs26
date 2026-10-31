@@ -6,7 +6,7 @@
     "tech": ["React", "TypeScript", "Vite", "Tailwind"],
     "text": "Ich wollte React und TypeScript vertiefen und dabei etwas bauen, das anderen beim Lernen hilft. Die Animation war schwieriger als die Algorithmen selbst. Dafür habe ich sie erst dadurch richtig verstanden.",
     "better": "Die Logik klarer aufteilen und den Code besser kommentieren.",
-    "demo": null
+    "demo": "https://trueju.github.io/sorting_visualization/dist/index.html"
   },
   {
     "repo": "neural_network_from_scratch",
