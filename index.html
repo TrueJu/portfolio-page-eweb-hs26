@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/github.css">
   <link rel="stylesheet" href="css/career.css">
   <link rel="stylesheet" href="css/contact.css">
   <script src="js/theme.js"></script>
@@ -27,6 +28,7 @@
       <a class="site-brand" href="#top">Julien Widmer</a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="#projekte">Projekte</a>
+        <a href="#github">GitHub</a>
         <a href="#werdegang">Werdegang</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -81,6 +83,39 @@
         <p class="status">Projekte werden geladen …</p>
       </div>
       <noscript><p class="status">Für die Projektliste braucht es JavaScript. Alle Projekte sind auch auf <a href="https://github.com/TrueJu">GitHub</a>.</p></noscript>
+    </section>
+
+    <section class="section" id="github" aria-labelledby="github-titel">
+      <header class="block-head">
+        <h2 id="github-titel">Was auf GitHub liegt</h2>
+        <p>Meine öffentlichen Repositories, ohne Forks. Kundenprojekte fehlen. <span data-github-status role="status">Daten werden geladen …</span></p>
+      </header>
+
+      <form class="filters" data-repo-controls>
+        <label class="field">
+          <span>Suche</span>
+          <input type="search" name="query" placeholder="z. B. sorting" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Sprache</span>
+          <select name="language"><option value="">Alle</option></select>
+        </label>
+        <label class="field">
+          <span>Sortierung</span>
+          <select name="sort">
+            <option value="pushed">Zuletzt geändert</option>
+            <option value="created">Zuerst erstellt</option>
+            <option value="name">Name</option>
+            <option value="code">Codemenge</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="repos">
+        <p class="repos__count" data-repo-count aria-live="polite"></p>
+        <ul class="repos__list" data-repo-list></ul>
+        <nav class="pager" aria-label="Seiten der Repository-Liste" data-pager></nav>
+      </div>
     </section>
 
     <section class="section" id="werdegang" aria-labelledby="heading-career">

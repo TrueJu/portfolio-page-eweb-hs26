@@ -1,0 +1,40 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--gap-sm) 1rem;
+}
+
+.repos__count,
+.repo__meta {
+  color: var(--muted-ink);
+  font-size: 0.9375rem;
+}
+
+.repos__list {
+  margin-block: var(--gap-sm);
+}
+
+.repo {
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+
+.repo__name {
+  font-weight: 650;
+}
+
+.pager {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.pager[hidden] {
+  display: none;
+}
+
+.pager .button:disabled {
+  opacity: 0.45;
+  background: transparent;
+  color: var(--text);
+  cursor: default;
+}

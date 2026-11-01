@@ -53,6 +53,7 @@
   align-content: start;
 }
 
+.field > span,
 .field > label,
 .field-inline > span {
   font-size: 0.9375rem;
