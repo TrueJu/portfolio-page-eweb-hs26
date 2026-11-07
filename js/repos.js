@@ -1,6 +1,8 @@
+import { createLanguageBars, createTimeline, createTooltip, drawLegend } from './charts.js';
 import { el } from './dom.js';
 import { formatBytes, formatDate, formatTime, plural } from './format.js';
 import { filterRepos, languageTotals, paginate } from './repo-filter.js';
+import { timelineItems } from './timeline.js';
 
 const SOURCES = {
   live: (time) => `Stand: heute, ${formatTime(time)} Uhr, direkt von GitHub.`,
@@ -25,10 +27,16 @@ export async function initRepos(root, reposPromise) {
 
   const form = find('[data-repo-controls]');
   const pager = find('[data-pager]');
+  const tooltip = createTooltip();
+  const drawTimeline = createTimeline(find('[data-timeline]'), tooltip);
+  const drawLanguages = createLanguageBars(find('[data-languages]'), tooltip);
+  const metricButtons = [...root.querySelectorAll('[data-lang-unit]')];
 
   let matches = [];
   let page = 1;
+  let metric = 'bytes';
 
+  drawLegend(find('[data-legend]'));
   form.elements.language.append(
     ...languageTotals(data.repos, 'repos').map(({ language }) => el('option', { value: language }, language)),
   );
@@ -37,6 +45,8 @@ export async function initRepos(root, reposPromise) {
     const filters = Object.fromEntries(new FormData(form));
     matches = filterRepos(data.repos, filters);
     page = 1;
+    drawTimeline(timelineItems(matches));
+    drawLanguages(matches, metric);
     renderPage();
   }
 
@@ -70,6 +80,14 @@ export async function initRepos(root, reposPromise) {
 
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', applyFilters);
+
+  for (const button of metricButtons) {
+    button.addEventListener('click', () => {
+      metric = button.dataset.langUnit;
+      metricButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      drawLanguages(matches, metric);
+    });
+  }
 
   applyFilters();
 }

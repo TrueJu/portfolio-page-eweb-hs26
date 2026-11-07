@@ -30,6 +30,13 @@
   --accent-text: #ffffff;
   --highlight: #f2c230;
   --error: #b3261e;
+
+  /* Repository language colors */
+  --lang-javascript: #257de0;
+  --lang-typescript: #f47230;
+  --lang-python: #00b894;
+  --lang-dart: #b8408f;
+  --lang-other: #8a9a9c;
 }
 
 :root[data-theme="dark"] {
@@ -44,6 +51,12 @@
   --accent-text: #0f1f23;
   --highlight: #f2c230;
   --error: #ff9d94;
+
+  --lang-javascript: #338ced;
+  --lang-typescript: #e76624;
+  --lang-python: #00a888;
+  --lang-dart: #b143a3;
+  --lang-other: #7b8c8f;
 }
 
 *,

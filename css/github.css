@@ -4,6 +4,149 @@
   gap: var(--gap-sm) 1rem;
 }
 
+.chart {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--surface);
+  border-radius: var(--corner);
+}
+
+.chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  color: var(--muted-ink);
+  font-size: 0.875rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.legend__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+.axis text {
+  fill: var(--muted-ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+.axis line {
+  stroke: var(--line);
+}
+
+.row__hit {
+  fill: transparent;
+}
+
+.row__label {
+  fill: var(--text);
+  font-size: 0.875rem;
+}
+
+.row:hover .row__label,
+.row:focus-visible .row__label {
+  font-weight: 700;
+}
+
+.row:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.row:focus-visible .row__hit {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.bars {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.125rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.bars__value {
+  color: var(--muted-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bars__track {
+  grid-column: 1 / -1;
+}
+
+.bars__bar {
+  display: block;
+  min-width: 3px;
+  height: 0.75rem;
+  border-radius: 0 4px 4px 0;
+}
+
+@media (min-width: 60rem) {
+  .bars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--muted-ink);
+  border-radius: var(--corner);
+  overflow: hidden;
+}
+
+.segmented button {
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  background: none;
+  border: 0;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.segmented button:focus-visible {
+  outline-offset: -3px;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 30;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 0.5rem 0.75rem;
+  background: var(--text);
+  border-radius: var(--corner);
+  color: var(--bg);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
 .repos__count,
 .repo__meta {
   color: var(--muted-ink);

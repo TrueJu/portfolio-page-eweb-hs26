@@ -75,6 +75,12 @@
   color: var(--muted-ink);
 }
 
+.charts {
+  display: grid;
+  gap: var(--gap-lg);
+  margin-block: var(--gap-lg);
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;

@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/career.css">
   <link rel="stylesheet" href="css/contact.css">
   <script src="js/theme.js"></script>
+  <script src="vendor/d3.min.js" defer></script>
   <script src="js/main.js" type="module"></script>
 </head>
 <body>
@@ -110,6 +111,26 @@
           </select>
         </label>
       </form>
+
+      <div class="charts">
+        <figure class="chart" aria-labelledby="timeline-titel">
+          <figcaption>
+            <h3 id="timeline-titel">Woran ich wann gearbeitet habe</h3>
+            <ul class="legend" data-legend></ul>
+          </figcaption>
+          <div class="chart__plot" data-timeline></div>
+        </figure>
+        <figure class="chart" aria-labelledby="sprachen-titel">
+          <figcaption>
+            <h3 id="sprachen-titel">Sprachen</h3>
+            <div class="segmented" role="group" aria-label="Messgrösse">
+              <button type="button" data-lang-unit="bytes" aria-pressed="true">Codemenge</button>
+              <button type="button" data-lang-unit="repos" aria-pressed="false">Anzahl Repos</button>
+            </div>
+          </figcaption>
+          <div class="chart__plot" data-languages></div>
+        </figure>
+      </div>
 
       <div class="repos">
         <p class="repos__count" data-repo-count aria-live="polite"></p>
