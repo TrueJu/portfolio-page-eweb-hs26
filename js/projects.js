@@ -35,6 +35,7 @@ function renderProject(project) {
     el('header', { class: 'project__header' },
       el('h3', { id: titleId }, project.title),
       el('p', { class: 'project__context' }, project.context),
+      project.image ? renderImage(project) : null,
     ),
     el('div', { class: 'project__body' },
       el('p', {}, project.text),
@@ -53,4 +54,16 @@ function renderProject(project) {
       el('p', { class: 'project__updated', 'data-updated': project.repo }),
     ),
   );
+}
+
+function renderImage({ repo, image }) {
+  return el('img', {
+    class: 'project__image',
+    src: `img/projects/${repo}.webp`,
+    alt: image.alt,
+    width: image.width,
+    height: image.height,
+    loading: 'lazy',
+    decoding: 'async',
+  });
 }

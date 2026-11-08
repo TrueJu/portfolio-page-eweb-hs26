@@ -1,6 +1,7 @@
 [
   {
     "repo": "sorting_visualization",
+    "image": { "alt": "Startseite der Anwendung mit Bubble Sort, Quicksort und Merge Sort zur Auswahl", "width": 800, "height": 500 },
     "title": "Sortieralgorithmen zum Zuschauen",
     "context": "Eigenprojekt, 2022",
     "tech": ["React", "TypeScript", "Vite", "Tailwind"],
@@ -10,6 +11,7 @@
   },
   {
     "repo": "neural_network_from_scratch",
+    "image": { "alt": "Konsole nach dem Training: Der Fehler sinkt bis auf 0.0014", "width": 447, "height": 279 },
     "title": "Neuronales Netz ohne Framework",
     "context": "Eigenprojekt",
     "tech": ["JavaScript", "Node.js"],
@@ -19,6 +21,7 @@
   },
   {
     "repo": "assembly",
+    "image": { "alt": "Registerinhalte des Programms im GNU-Debugger", "width": 465, "height": 291 },
     "title": "Bubble Sort in x86-Assembly",
     "context": "Eigenprojekt, 2024",
     "tech": ["Assembly", "NASM"],
@@ -28,6 +31,7 @@
   },
   {
     "repo": "Image_optimizer_for_websites",
+    "image": { "alt": "Ausgabe des Tools: Sechs Bilder schrumpfen von 9.03 auf 4.19 MB", "width": 684, "height": 428 },
     "title": "Bildoptimierung für Websites",
     "context": "Werkzeug für Kundenprojekte, 2022",
     "tech": ["JavaScript", "Node.js", "sharp"],
@@ -37,6 +41,7 @@
   },
   {
     "repo": "conway-s_game_of_life",
+    "image": { "alt": "Raster mit lebenden Zellen in einer laufenden Simulation", "width": 800, "height": 500 },
     "title": "Game of Life",
     "context": "Eigenprojekt, 2020",
     "tech": ["JavaScript", "HTML"],

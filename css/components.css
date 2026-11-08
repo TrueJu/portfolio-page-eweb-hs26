@@ -132,6 +132,15 @@ textarea {
   font-size: 0.9375rem;
 }
 
+.project__image {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-top: 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+}
+
 .project__better {
   color: var(--muted-ink);
 }
