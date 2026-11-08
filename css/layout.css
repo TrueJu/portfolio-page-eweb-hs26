@@ -65,6 +65,18 @@
   padding-block-end: var(--gap-xl);
 }
 
+.notice-view {
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding: var(--gap-xl) var(--pad-inline);
+}
+
+.notice-view__card {
+  display: grid;
+  gap: var(--gap-md);
+  justify-items: start;
+}
+
 .block-head {
   display: grid;
   gap: var(--gap-sm);
