@@ -29,6 +29,34 @@
   }
 }
 
+.extras__row {
+  display: grid;
+  gap: 0.625rem 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.certificates {
+  display: grid;
+  gap: 0.625rem 2rem;
+}
+
+.certificates span {
+  display: block;
+  color: var(--muted-ink);
+  font-size: 0.9375rem;
+}
+
 .nowrap {
   white-space: nowrap;
+}
+
+@media (min-width: 44rem) {
+  .extras__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .certificates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
