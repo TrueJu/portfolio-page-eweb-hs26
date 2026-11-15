@@ -3,7 +3,8 @@ import { algorithms, shuffle } from './sorting.js';
 const COUNT = 24;
 const STEPS_PER_SECOND = 22;
 
-// Runs the algorithm step by step.
+// Runs the algorithm step by step. How it looks is up to the view: the 3D scene,
+// or flat bars when WebGL is missing or the visitor wants to save data.
 export function initSorter(root) {
   const find = (name) => root.querySelector(`[data-sorter-${name}]`);
   const stage = find('stage');
@@ -87,8 +88,44 @@ export function initSorter(root) {
   }).observe(stage);
 
   reset();
-  useView(createFlatView(stage));
-  if (!reducedMotion) start();
+  loadView(stage, reducedMotion, useView).then(() => {
+    if (!reducedMotion) start();
+  });
+}
+
+async function loadView(stage, reducedMotion, useView) {
+  const useFlatView = () => useView(createFlatView(stage));
+  if (navigator.connection?.saveData || !hasWebGL()) {
+    useFlatView();
+    return;
+  }
+  try {
+    await pageIsIdle();
+    const { createScene } = await import('./scene.js');
+    useView(await createScene(stage, { count: COUNT, reducedMotion, onLost: useFlatView }));
+  } catch (error) {
+    console.warn('3D scene not available:', error.message);
+    stage.querySelector('canvas')?.remove();
+    useFlatView();
+  }
+}
+
+// Text and images first, the scene when the browser has time for it.
+async function pageIsIdle() {
+  if (document.readyState !== 'complete') {
+    await new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+  }
+  await new Promise((resolve) => {
+    // Safari has no requestIdleCallback.
+    if (window.requestIdleCallback) window.requestIdleCallback(resolve);
+    else setTimeout(resolve);
+  });
+}
+
+function hasWebGL() {
+  const context = document.createElement('canvas').getContext('webgl2');
+  context?.getExtension('WEBGL_lose_context')?.loseContext();
+  return context !== null;
 }
 
 function createFlatView(stage) {

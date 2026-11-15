@@ -5,6 +5,11 @@
   "scripts": {
     "start": "python3 -m http.server 8080",
     "snapshot": "node scripts/snapshot.mjs",
-    "test": "node --test \"tests/unit/*.test.js\""
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "vendor": "esbuild scripts/three.js --bundle --minify --format=esm --legal-comments=inline --outfile=vendor/three.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
   }
 }
