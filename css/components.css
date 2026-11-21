@@ -179,6 +179,81 @@ textarea {
   font-size: 0.875rem;
 }
 
+/* Products from my time at SayNode */
+
+.work {
+  display: grid;
+  gap: var(--gap-md);
+  margin-top: var(--gap-lg);
+}
+
+.work__header {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.work__header h3 {
+  font-size: 1.75rem;
+}
+
+.work__header p {
+  max-width: 40rem;
+  color: var(--muted-ink);
+}
+
+.work__list {
+  display: grid;
+  gap: var(--gap-sm);
+}
+
+.work__list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  background: var(--surface);
+}
+
+.work__list h4 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.work__context {
+  color: var(--muted-ink);
+  font-size: 0.9375rem;
+}
+
+.work__link {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.work__logo {
+  width: 3rem;
+  height: auto;
+}
+
+.work__note {
+  color: var(--muted-ink);
+  font-size: 0.9375rem;
+}
+
+.work__link a {
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+
+@media (min-width: 44rem) {
+  .work__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
 @media (min-width: 60rem) {
   .project {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
