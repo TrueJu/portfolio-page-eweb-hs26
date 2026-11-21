@@ -13,7 +13,7 @@
     "repo": "neural_network_from_scratch",
     "image": { "alt": "Konsole nach dem Training: Der Fehler sinkt bis auf 0.0014", "width": 447, "height": 279 },
     "title": "Neuronales Netz ohne Framework",
-    "context": "Eigenprojekt",
+    "context": "Eigenprojekt, entstanden um 2017, seit 2019 auf GitHub",
     "tech": ["JavaScript", "Node.js"],
     "text": "Matrizen, Training und Rückpropagation selbst geschrieben, um zu sehen, was Bibliotheken wie TensorFlow abnehmen. Beim Lernen von XOR sank der Fehler nach 500 000 Epochen auf unter 1 %.",
     "better": "Die Fehler in der Rückpropagation beheben und den Code so umbauen, dass auch grössere Netze gehen.",
