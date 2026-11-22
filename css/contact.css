@@ -1,3 +1,23 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-md) 2rem;
+  align-items: start;
+}
+
+/* Cut-out portrait backdrop mirrors the hero sky gradient. */
+.portrait {
+  inline-size: 100%;
+  max-inline-size: 15rem;
+  block-size: auto;
+  border-radius: var(--corner);
+  background: linear-gradient(180deg, #7fb4bd, #f4dfb8);
+}
+
+:root[data-theme="dark"] .portrait {
+  background: linear-gradient(180deg, #1f5560, #7fb4bd);
+}
+
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -19,5 +39,15 @@
   .field--span-all,
   .contact__actions {
     grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .portrait {
+    max-inline-size: none;
   }
 }
