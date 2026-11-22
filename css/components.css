@@ -252,6 +252,10 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }
+
+  .work__list > li:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 60rem) {
