@@ -49,9 +49,11 @@ function renderProject(project) {
         project.demo
           ? el('a', { href: project.demo, 'aria-label': `${project.title} ausprobieren` }, 'Ausprobieren')
           : null,
-        el('a', { href: `${PROFILE}/${project.repo}`, 'aria-label': `Code von ${project.title}` }, 'Code'),
+        project.private
+          ? null
+          : el('a', { href: `${PROFILE}/${project.repo}`, 'aria-label': `Code von ${project.title}` }, 'Code'),
       ),
-      el('p', { class: 'project__updated', 'data-updated': project.repo }),
+      el('p', { class: 'project__updated', 'data-updated': project.repo }, project.private ? 'Code nicht öffentlich' : ''),
     ),
   );
 }

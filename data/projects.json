@@ -47,5 +47,14 @@
     "tech": ["JavaScript", "HTML"],
     "text": "Eigentlich wollte ich einen Perlin-Noise-Generator schreiben, dafür reichte mein Wissen noch nicht. Also wurde es Conways Simulation. Den Generator habe ich Jahre später nachgeholt.",
     "demo": "https://trueju.github.io/conway-s_game_of_life/"
+  },
+  {
+    "repo": "flappy_bird_remake",
+    "private": true,
+    "title": "Flappy Bird im Browser",
+    "context": "Eigenprojekt, 2018",
+    "tech": ["JavaScript", "p5.js", "PHP", "MySQL"],
+    "text": "Mein Nachbau des Handyspiels, nach einer Idee von Daniel Shiffman. Je mehr Röhren man schafft, desto schneller wird es. Die Rangliste kam aus einer Datenbank.",
+    "demo": null
   }
 ]
