@@ -40,6 +40,15 @@
   border-radius: 3px;
 }
 
+.legend__swatch--early {
+  background: var(--lang-javascript);
+  opacity: 0.4;
+}
+
+.row__early {
+  opacity: 0.4;
+}
+
 .axis text {
   fill: var(--muted-ink);
   font-family: var(--font-sans);

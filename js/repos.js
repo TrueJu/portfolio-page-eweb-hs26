@@ -2,7 +2,7 @@ import { createLanguageBars, createTimeline, createTooltip, drawLegend } from '.
 import { el } from './dom.js';
 import { formatBytes, formatDate, formatTime, plural } from './format.js';
 import { filterRepos, languageTotals, paginate } from './repo-filter.js';
-import { timelineItems } from './timeline.js';
+import { loadExtraWork, timelineItems, toPrivateProject } from './timeline.js';
 
 const SOURCES = {
   live: (time) => `Stand: heute, ${formatTime(time)} Uhr, direkt von GitHub.`,
@@ -16,8 +16,9 @@ export async function initRepos(root, reposPromise) {
   const status = find('[data-github-status]');
 
   let data;
+  let extraWork;
   try {
-    data = await reposPromise;
+    [data, extraWork] = await Promise.all([reposPromise, loadExtraWork()]);
   } catch (error) {
     console.error(error);
     status.textContent = 'Laden der GitHub-Daten fehlgeschlagen.';
@@ -32,6 +33,7 @@ export async function initRepos(root, reposPromise) {
   const drawLanguages = createLanguageBars(find('[data-languages]'), tooltip);
   const metricButtons = [...root.querySelectorAll('[data-lang-unit]')];
 
+  const privateProjects = extraWork.notPublic.map(toPrivateProject);
   let matches = [];
   let page = 1;
   let metric = 'bytes';
@@ -45,7 +47,7 @@ export async function initRepos(root, reposPromise) {
     const filters = Object.fromEntries(new FormData(form));
     matches = filterRepos(data.repos, filters);
     page = 1;
-    drawTimeline(timelineItems(matches));
+    drawTimeline(timelineItems([...matches, ...filterRepos(privateProjects, { ...filters, sort: 'created' })], extraWork.startedEarlier));
     drawLanguages(matches, metric);
     renderPage();
   }

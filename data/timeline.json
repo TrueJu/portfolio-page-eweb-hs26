@@ -1,0 +1,13 @@
+{
+  "startedEarlier": {
+    "neural_network_from_scratch": { "date": "2017-01-01", "label": "um 2017" }
+  },
+  "notPublic": [
+    { "name": "Flappy Bird", "language": "JavaScript", "startedAt": "2018-05-03", "createdAt": "2019-08-28", "pushedAt": "2019-08-28" },
+    { "name": "Legacy Academy (SayNode)", "language": "Dart", "createdAt": "2024-04-29", "pushedAt": "2026-05-04" },
+    { "name": "Dinasona (SayNode)", "language": "Dart", "createdAt": "2024-06-04", "pushedAt": "2025-03-18" },
+    { "name": "SkillBuddy (SayNode)", "language": "Dart", "createdAt": "2024-07-17", "pushedAt": "2025-10-08" },
+    { "name": "Stutz (SayNode)", "language": "TypeScript", "createdAt": "2025-03-12", "pushedAt": "2025-11-27" },
+    { "name": "Parkn’Sleep (SayNode)", "language": "TypeScript", "createdAt": "2026-05-28", "pushedAt": "2026-09-16" }
+  ]
+}

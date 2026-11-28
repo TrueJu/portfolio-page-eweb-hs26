@@ -25,10 +25,11 @@ export function drawLegend(list) {
     const swatch = el('span', { class: 'legend__swatch' });
     swatch.style.background = color;
     return el('li', {}, swatch, name);
-  }));
+  }), el('li', {}, el('span', { class: 'legend__swatch legend__swatch--early' }), 'vor dem Hochladen'));
 }
 
-// One bar per project, from the first to the last commit.
+// One bar per project, from the first to the last commit. A pale part in front
+// stands for the time before the project was uploaded.
 export function createTimeline(container, tooltip) {
   const svg = d3.select(container).append('svg').attr('role', 'list').attr('aria-label', 'Zeitachse der Projekte');
   const axis = svg.append('g').attr('class', 'axis').attr('aria-hidden', 'true');
@@ -69,6 +70,7 @@ export function createTimeline(container, tooltip) {
         const g = enter.append('g').attr('class', 'row').attr('role', 'listitem').attr('tabindex', 0);
         g.append('rect').attr('class', 'row__hit').attr('height', ROW);
         g.append('text').attr('class', 'row__label').attr('y', 16);
+        g.append('rect').attr('class', 'row__early').attr('y', 23).attr('height', BAR).attr('rx', 4);
         g.append('rect').attr('class', 'row__bar').attr('y', 23).attr('height', BAR).attr('rx', 4);
         return g;
       })
@@ -80,6 +82,10 @@ export function createTimeline(container, tooltip) {
     row.select('.row__bar')
       .attr('x', uploaded)
       .attr('width', barWidth)
+      .style('fill', (item) => colorOf(item.mainLanguage));
+    row.select('.row__early')
+      .attr('x', left)
+      .attr('width', (item) => Math.max(0, uploaded(item) - left(item) - 2))
       .style('fill', (item) => colorOf(item.mainLanguage));
 
     // A long name that starts near the right edge is aligned to the edge instead.
