@@ -116,8 +116,8 @@ async function pageIsIdle() {
     await new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
   }
   await new Promise((resolve) => {
-    // Safari has no requestIdleCallback.
-    if (window.requestIdleCallback) window.requestIdleCallback(resolve);
+    // Safari has no requestIdleCallback. Covered windows never report idle, hence the timeout.
+    if (window.requestIdleCallback) window.requestIdleCallback(resolve, { timeout: 2000 });
     else setTimeout(resolve);
   });
 }
