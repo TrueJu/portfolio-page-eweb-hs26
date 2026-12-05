@@ -232,16 +232,6 @@ textarea {
   font-weight: 600;
 }
 
-.work__logo {
-  width: 3rem;
-  height: auto;
-}
-
-.work__note {
-  color: var(--muted-ink);
-  font-size: 0.9375rem;
-}
-
 .work__link a {
   display: inline-block;
   padding-block: 0.375rem;
