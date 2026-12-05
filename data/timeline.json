@@ -4,6 +4,7 @@
   },
   "notPublic": [
     { "name": "Flappy Bird", "language": "JavaScript", "startedAt": "2018-05-03", "createdAt": "2019-08-28", "pushedAt": "2019-08-28" },
+    { "name": "widmerwebsites.ch", "language": "TypeScript", "createdAt": "2021-03-27", "pushedAt": "2026-12-05" },
     { "name": "Legacy Academy (SayNode)", "language": "Dart", "createdAt": "2024-04-29", "pushedAt": "2026-05-04" },
     { "name": "Dinasona (SayNode)", "language": "Dart", "createdAt": "2024-06-04", "pushedAt": "2025-03-18" },
     { "name": "SkillBuddy (SayNode)", "language": "Dart", "createdAt": "2024-07-17", "pushedAt": "2025-10-08" },
