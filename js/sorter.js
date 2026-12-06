@@ -48,6 +48,7 @@ export function initSorter(root) {
   }
 
   function start() {
+    stop();
     if (!steps) reset();
     timer = setInterval(advance, 1000 / STEPS_PER_SECOND);
     toggle.textContent = 'Pause';
