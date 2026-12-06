@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { loadRepos, mapLimited, nextPage } from '../../js/github.js';
+import { loadRepos, mapLimited, nextPage, toRepo } from '../../js/github.js';
 
 const HOUR = 60 * 60 * 1000;
 const START = Date.parse('2026-11-07T12:00:00Z');
@@ -57,6 +57,22 @@ test('after the cache expired only changed repos are asked for languages', async
   remote = [repo('a'), repo('b', { pushed_at: '2026-11-06T00:00:00Z' })];
   await loadRepos({ now: START + 7 * HOUR });
   assert.deepEqual(requests.filter((url) => url.endsWith('/languages')), ['https://api.github.com/repos/TrueJu/b/languages']);
+});
+
+test('a first visit only asks for languages of repos that changed since the snapshot', async () => {
+  snapshot.repos = [toRepo(repo('a'), { Python: 5 })];
+  const { repos, source } = await loadRepos({ now: START });
+  assert.equal(source, 'live');
+  assert.deepEqual(repos.map((r) => [r.name, r.mainLanguage]), [['a', 'Python'], ['b', 'JavaScript']]);
+  assert.deepEqual(requests.filter((url) => url.endsWith('/languages')), ['https://api.github.com/repos/TrueJu/b/languages']);
+});
+
+test('without a snapshot GitHub is asked for everything, without both there is an error', async () => {
+  snapshot = null;
+  assert.equal((await loadRepos({ now: START })).repos.length, 2);
+  online = false;
+  globalThis.localStorage.setItem('github-repos-v1', 'broken');
+  await assert.rejects(loadRepos({ now: START }), /403/);
 });
 
 test('rate limit: old cache first, snapshot without a cache', async () => {

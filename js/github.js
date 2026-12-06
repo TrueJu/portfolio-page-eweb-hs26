@@ -9,7 +9,7 @@ const REQUEST_TIMEOUT = 8000;
 // per hour and IP, so we ask as little as possible:
 //   1. cache younger than CACHE_TTL: no request at all
 //   2. otherwise the repo list, and languages only for repos that changed since the
-//      cache
+//      cache or, on a first visit, since the snapshot in data/
 //   3. if GitHub does not answer: the old cache or the snapshot itself
 export async function loadRepos({ now = Date.now() } = {}) {
   const cached = readCache();
@@ -17,14 +17,14 @@ export async function loadRepos({ now = Date.now() } = {}) {
     return { ...cached, source: 'cache' };
   }
 
+  const known = cached ?? await readSnapshot();
   try {
-    const repos = await fetchRepos(cached?.repos);
+    const repos = await fetchRepos(known?.repos);
     const entry = { repos, fetchedAt: now };
     writeCache(entry);
     return { ...entry, source: 'live' };
   } catch (error) {
     console.warn('GitHub API not available:', error.message);
-    const known = cached ?? await readSnapshot();
     if (!known) throw error;
     return { ...known, source: cached ? 'stale' : 'snapshot' };
   }
@@ -46,7 +46,7 @@ export async function fetchRepos(known = []) {
   return repos.filter((repo) => repo.bytes > 0);
 }
 
-function toRepo(raw, languages) {
+export function toRepo(raw, languages) {
   return {
     name: raw.name,
     description: raw.description ?? '',
@@ -102,7 +102,7 @@ async function readSnapshot() {
   try {
     return (await getJson('data/github-snapshot.json')).data;
   } catch {
-    return null;
+    return null; // then GitHub has to answer for every repo
   }
 }
 
