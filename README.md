@@ -7,6 +7,7 @@ Portfolioseite für das Modul Web Engineering (BFH, HS 2026). Statische Seite mi
 ```shell
 npm start        # http://localhost:8080, braucht Python 3
 npm test         # Unit-Tests, braucht Node 22
+npm run test:e2e # Browser-Tests, siehe unten
 npm run snapshot # GitHub-Daten in data/ aktualisieren
 npm run vendor   # Three.js neu bündeln, braucht vorher npm install
 ```
@@ -28,18 +29,20 @@ npm run vendor   # Three.js neu bündeln, braucht vorher npm install
 | `js/timeline.js`, `data/timeline.json` | Ergänzt die Zeitachse um frühere Anfänge und nicht öffentliche Projekte |
 | `js/projects.js`, `data/projects.json` | Projekttexte |
 | `js/contact.js`, `js/validation.js` | Kontaktformular: prüft die Eingaben und öffnet das Mailprogramm, gespeichert wird nichts |
+| `js/navigation.js` | Markiert im Menü den Abschnitt, der gerade zu sehen ist |
 | `js/dom.js`, `js/format.js` | Helfer für HTML-Elemente sowie Datum, Grösse und Mehrzahl |
 | `data/github-snapshot.json` | Gespeicherter Stand der GitHub-Daten, siehe unten |
 | `img/`, `fonts/`, `vendor/` | Bilder, Schrift und Bibliotheken |
 | `scripts/` | Holt den Snapshot und legt fest, welche Teile von Three.js gebündelt werden |
 | `tests/unit/` | Unit-Tests, laufen in Node ohne Browser |
+| `tests/e2e/` | Browser-Tests mit Playwright |
 
 ## GitHub-Daten
 
 Gezeigt werden nur eigene Repos mit Code, keine Forks. Ohne Token erlaubt GitHub 60 Anfragen pro Stunde und IP-Adresse. Ein Token wäre auf einer statischen Seite für alle sichtbar, deshalb gibt es keines. Stattdessen:
 
-1. Beim ersten Besuch wird die Repo-Liste geladen.
-2. Die Daten bleiben sechs Stunden im `localStorage`.
+1. Beim ersten Besuch wird die Repo-Liste geladen. Die Sprachen kommen aus `data/github-snapshot.json`, nur für neue oder seither geänderte Repos wird GitHub gefragt.
+2. Die Daten bleiben sechs Stunden im `localStorage`. Danach läuft es gleich, mit diesen Daten statt dem Snapshot.
 3. Antwortet GitHub nicht innert 8 Sekunden oder ist das Limit erreicht, erscheint der alte Stand oder der Snapshot.
 
 ## 3D-Szene
@@ -47,6 +50,16 @@ Gezeigt werden nur eigene Repos mit Code, keine Forks. Ohne Token erlaubt GitHub
 Der See spiegelt, indem die Szene pro Bild zweimal gezeichnet wird: einmal auf den Kopf gestellt in eine Textur, dann normal. Der Wasser-Shader verzerrt diese Textur mit Wellen.
 
 Three.js wird erst geladen, wenn die Seite schon steht. Ohne WebGL, im Datensparmodus oder wenn die Szene nicht lädt, erscheinen stattdessen flache Balken. Die Szene hält an, sobald sie nicht mehr sichtbar ist, und kurz nachdem nichts mehr sortiert wird. Wer im System weniger Bewegung eingestellt hat, sieht zuerst ein stehendes Bild. Sortiert wird dann erst nach einem Klick auf «Start».
+
+## Tests
+
+Die Unit-Tests prüfen die Logik: Sortieren, Filter, Zeitachse, Menü, Formularregeln und den Umgang mit GitHub-Daten. Dazu prüfen sie, ob alle eingebundenen Dateien vorhanden sind. Die Browser-Tests bedienen die ganze Seite in Chromium (Desktop und Handy) und Firefox: Layout von 320 bis 1920 px, Menü, Design, Filter, Seiten, Formular, Sortieranimation und Barrierefreiheit mit axe (nur in Chromium). Die GitHub-API ist dabei nachgestellt, damit die Tests das Limit nicht aufbrauchen.
+
+```shell
+npm install
+npx playwright install chromium firefox # einmalig
+npm run test:e2e
+```
 
 ## Fremde Inhalte
 
