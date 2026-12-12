@@ -54,7 +54,8 @@
   border-block-end: 2px solid transparent;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="true"] {
   border-block-end-color: var(--accent);
 }
 
