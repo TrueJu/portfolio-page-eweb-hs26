@@ -114,7 +114,7 @@ h3 {
 }
 
 p {
-  max-width: 62ch;
+  max-inline-size: 62ch;
 }
 
 ul,
@@ -127,7 +127,7 @@ ol {
 img,
 svg {
   display: block;
-  max-width: 100%;
+  max-inline-size: 100%;
 }
 
 a {
@@ -140,10 +140,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-button,
-input,
-select,
-textarea {
+:is(button, input, select, textarea) {
   font: inherit;
   color: inherit;
 }

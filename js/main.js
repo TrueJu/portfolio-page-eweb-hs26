@@ -5,10 +5,22 @@ import { initProjects } from './projects.js';
 import { initRepos } from './repos.js';
 import { initSorter } from './sorter.js';
 
-const reposPromise = loadRepos();
+function bootstrap() {
+  const reposPromise = loadRepos();
+  const sections = [
+    ['.hero', initSorter],
+    ['[data-projects]', (node) => initProjects(node, reposPromise)],
+    ['#github', (node) => initRepos(node, reposPromise)],
+    ['[data-inquiry-form]', mountContactForm],
+  ];
 
-initNavigation(document.querySelector('.site-nav'));
-initSorter(document.querySelector('.hero'));
-initProjects(document.querySelector('[data-projects]'), reposPromise);
-initRepos(document.querySelector('#github'), reposPromise);
-mountContactForm(document.querySelector('[data-inquiry-form]'));
+  for (const [selector, mount] of sections) {
+    const node = document.querySelector(selector);
+    if (node) mount(node);
+  }
+}
+
+bootstrap();
+
+const nav = document.querySelector('.site-nav');
+if (nav) initNavigation(nav);
