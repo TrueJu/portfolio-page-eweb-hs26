@@ -8,6 +8,7 @@ import { initSorter } from './sorter.js';
 function bootstrap() {
   const reposPromise = loadRepos();
   const sections = [
+    ['.site-nav', initNavigation],
     ['.hero', initSorter],
     ['[data-projects]', (node) => initProjects(node, reposPromise)],
     ['#github', (node) => initRepos(node, reposPromise)],
@@ -21,6 +22,3 @@ function bootstrap() {
 }
 
 bootstrap();
-
-const nav = document.querySelector('.site-nav');
-if (nav) initNavigation(nav);
