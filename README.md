@@ -71,6 +71,8 @@ Wo KI am Code mitgearbeitet hat, steht sie im Commit als Co-Autor, einmal auch a
 
 Bei 38 Commits steht die Uhrzeit auf genau null Sekunden, sie stammt also nicht von Git selbst. Vermutlich hat eines der KI-Werkzeuge die Commits mit einem eigenen Skript erstellt.
 
+Die Tage stimmen: Die Dateien auf meinem Windows-PC haben Erstellungs- und Änderungsdaten aus diesem Zeitraum. Den Nachweis zeige ich auf Wunsch gerne.
+
 ## Fremde Inhalte
 
 - Three.js 0.187 in `vendor/`, nur die benutzten Teile laut `scripts/three.js` (`vendor/three.LICENSE`)
