@@ -24,6 +24,6 @@ test('a complete form goes through and names the address as a fallback', async (
   await page.getByLabel('Nachricht').fill('Hallo, ich habe eine Frage.');
   await expect(page.locator('[data-char-count]')).toHaveText('27 von 1500 Zeichen');
   await page.getByRole('button', { name: 'Im Mailprogramm öffnen' }).click();
-  await expect(page.locator('[data-inquiry-feedback]')).toContainText('kontakt@widmerwebsites.ch');
+  await expect(page.locator('[data-contact-feedback]')).toContainText('kontakt@widmerwebsites.ch');
   await expect(page.locator('.field__msg:visible')).toHaveCount(0);
 });

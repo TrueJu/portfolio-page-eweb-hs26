@@ -1,4 +1,4 @@
-import { mountContactForm } from './contact.js';
+import { initContactForm } from './contact.js';
 import { loadRepos } from './github.js';
 import { initNavigation } from './navigation.js';
 import { initProjects } from './projects.js';
@@ -12,12 +12,12 @@ function bootstrap() {
     ['.hero', initSorter],
     ['[data-projects]', (node) => initProjects(node, reposPromise)],
     ['#github', (node) => initRepos(node, reposPromise)],
-    ['[data-inquiry-form]', mountContactForm],
+    ['[data-contact-form]', initContactForm],
   ];
 
-  for (const [selector, mount] of sections) {
+  for (const [selector, init] of sections) {
     const node = document.querySelector(selector);
-    if (node) mount(node);
+    if (node) init(node);
   }
 }
 

@@ -36,8 +36,8 @@
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="site-header">
-    <div class="topbar__row">
-      <a class="site-brand" href="#top">Julien Widmer</a>
+    <div class="site-header__row">
+      <a class="site-header__brand" href="#top">Julien Widmer</a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="#projekte">Projekte</a>
         <a href="#github">GitHub</a>
@@ -87,7 +87,7 @@
     </section>
 
     <section class="section" id="projekte" aria-labelledby="projekte-titel">
-      <header class="block-head">
+      <header class="section__header">
         <h2 id="projekte-titel">Projekte</h2>
         <p>Einige sind entstanden, weil ich wissen wollte, wie etwas darunter funktioniert. Bei den meisten steht auch, was ich heute anders machen würde.</p>
       </header>
@@ -141,7 +141,7 @@
     </section>
 
     <section class="section" id="github" aria-labelledby="github-titel">
-      <header class="block-head">
+      <header class="section__header">
         <h2 id="github-titel">Was auf GitHub liegt</h2>
         <p>Meine öffentlichen Repositories, ohne Forks. Die Zeitachse zeigt zusätzlich die Arbeit bei SayNode, meine eigene Website und was vor dem Hochladen entstanden ist. Kundenprojekte fehlen. <span data-github-status role="status">Daten werden geladen …</span></p>
       </header>
@@ -193,9 +193,9 @@
       </div>
     </section>
 
-    <section class="section" id="werdegang" aria-labelledby="heading-career">
-      <header class="block-head">
-        <h2 id="heading-career">Werdegang</h2>
+    <section class="section" id="werdegang" aria-labelledby="werdegang-titel">
+      <header class="section__header">
+        <h2 id="werdegang-titel">Werdegang</h2>
         <p>Programmiert habe ich schon vor der Lehre. Kaufmann wurde ich, weil zu einem Projekt auch Recht, Finanzen und saubere Korrespondenz gehören.</p>
       </header>
       <ol class="timeline">
@@ -259,15 +259,15 @@
       </div>
     </section>
 
-    <section class="section" id="kontakt" aria-labelledby="heading-contact">
-      <header class="block-head">
-        <h2 id="heading-contact">Kontakt</h2>
+    <section class="section" id="kontakt" aria-labelledby="kontakt-titel">
+      <header class="section__header">
+        <h2 id="kontakt-titel">Kontakt</h2>
         <p>Das Formular öffnet dein Mailprogramm mit der fertigen Nachricht. Es wird nichts auf einem Server gespeichert. Oder schreib direkt an <a href="mailto:kontakt@widmerwebsites.ch">kontakt@widmerwebsites.ch</a>. Du findest mich auch auf <a href="https://www.linkedin.com/in/julien-laurent-widmer/">LinkedIn</a>.</p>
       </header>
       <div class="contact-grid">
         <img class="portrait" src="img/julien-widmer.webp" alt="Julien Widmer mit einem Stift in der Hand" width="576" height="720" loading="lazy" decoding="async">
         <!-- method="dialog": without JavaScript the button does nothing, instead of sending the text in the URL -->
-        <form class="contact" data-inquiry-form method="dialog" novalidate>
+        <form class="contact" data-contact-form method="dialog" novalidate>
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-msg">
@@ -286,7 +286,7 @@
           </div>
           <div class="contact__actions">
             <button class="button button--accent" type="submit">Im Mailprogramm öffnen</button>
-            <p class="status" data-inquiry-feedback role="status"></p>
+            <p class="status" data-contact-feedback role="status"></p>
           </div>
         </form>
       </div>
