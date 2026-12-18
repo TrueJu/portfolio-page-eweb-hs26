@@ -69,9 +69,7 @@ Ich habe die Seite lokal entwickelt und das Repository am 18. Dezember 2026 auf 
 
 Wo KI am Code mitgearbeitet hat, steht sie im Commit als Co-Autor, einmal auch als Autor (Antigravity). Die Commit-Nachrichten habe ich von Claude und Gemini schreiben lassen, damit sie die Änderungen genau beschreiben.
 
-Bei 38 Commits steht die Uhrzeit auf genau null Sekunden, sie stammt also nicht von Git selbst. Vermutlich hat eines der KI-Werkzeuge die Commits mit einem eigenen Skript erstellt.
-
-Die Tage stimmen: Die Dateien auf meinem Windows-PC haben Erstellungs- und Änderungsdaten aus diesem Zeitraum. Den Nachweis zeige ich auf Wunsch gerne.
+Bei 38 Commits steht die Uhrzeit auf genau null Sekunden, sie stammt also nicht von Git selbst. Was genau geschehen ist, weiss ich nicht. Ich habe versucht, die History mit Force-Pushes zu reparieren, das ist mir nicht gelungen. Die Dateien auf meinem Windows-PC haben Erstellungs- und Änderungsdaten aus diesem Zeitraum, das zeige ich auf Wunsch gerne.
 
 ## Fremde Inhalte
 
