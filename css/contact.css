@@ -7,9 +7,9 @@
 
 /* Cut-out portrait backdrop mirrors the hero sky gradient. */
 .portrait {
-  inline-size: 100%;
-  max-inline-size: 15rem;
-  block-size: auto;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
   border-radius: var(--corner);
   background: linear-gradient(180deg, #7fb4bd, #f4dfb8);
 }
@@ -48,6 +48,6 @@
   }
 
   .portrait {
-    max-inline-size: none;
+    max-width: none;
   }
 }

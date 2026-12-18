@@ -1,7 +1,7 @@
 .skip-link {
   position: absolute;
-  inset-block-start: 0.5rem;
-  inset-inline-start: var(--pad-inline);
+  top: 0.5rem;
+  left: var(--pad-inline);
   z-index: 20;
   padding: 0.5rem 1rem;
   background: var(--text);
@@ -15,17 +15,17 @@
 
 .site-header {
   position: sticky;
-  inset-block-start: 0;
+  top: 0;
   z-index: 10;
   background: var(--bg);
-  border-block-end: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .site-header__row {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  max-inline-size: var(--container-max);
+  max-width: var(--container-max);
   margin-inline: auto;
   padding: 0.5rem var(--pad-inline);
 }
@@ -33,7 +33,7 @@
 .site-header__brand {
   display: flex;
   align-items: center;
-  min-block-size: 2.75rem;
+  min-height: 2.75rem;
   color: inherit;
   font-weight: 750;
   text-decoration: none;
@@ -51,23 +51,23 @@
   color: inherit;
   font-size: 0.9375rem;
   text-decoration: none;
-  border-block-end: 2px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="true"] {
-  border-block-end-color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .section {
-  max-inline-size: var(--container-max);
+  max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--pad-inline);
-  padding-block-end: var(--gap-xl);
+  padding-bottom: var(--gap-xl);
 }
 
 .notice-view {
-  max-inline-size: var(--container-max);
+  max-width: var(--container-max);
   margin-inline: auto;
   padding: var(--gap-xl) var(--pad-inline);
 }
@@ -81,7 +81,7 @@
 .section__header {
   display: grid;
   gap: var(--gap-sm);
-  margin-block-end: var(--gap-lg);
+  margin-bottom: var(--gap-lg);
 }
 
 .section__header p {
@@ -99,10 +99,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 2rem;
-  max-inline-size: var(--container-max);
+  max-width: var(--container-max);
   margin-inline: auto;
   padding: var(--gap-md) var(--pad-inline) var(--gap-lg);
-  border-block-start: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   color: var(--muted-ink);
   font-size: 0.9375rem;
 }
