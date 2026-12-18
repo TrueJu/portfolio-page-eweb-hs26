@@ -1,5 +1,5 @@
 {
-  "fetchedAt": 1797275865412,
+  "fetchedAt": 1797624397697,
   "repos": [
     {
       "name": "assembly",
@@ -123,6 +123,21 @@
       },
       "mainLanguage": "JavaScript",
       "bytes": 5959
+    },
+    {
+      "name": "portfolio-page-eweb-hs26",
+      "description": "Portfolioseite für das Modul Web Engineering (BFH, HS 2026)",
+      "url": "https://github.com/TrueJu/portfolio-page-eweb-hs26",
+      "homepage": "https://trueju.github.io/portfolio-page-eweb-hs26/",
+      "createdAt": "2026-12-18T19:54:57Z",
+      "pushedAt": "2026-12-18T19:55:18Z",
+      "languages": {
+        "JavaScript": 80993,
+        "CSS": 17368,
+        "HTML": 17194
+      },
+      "mainLanguage": "JavaScript",
+      "bytes": 115555
     },
     {
       "name": "sorting_visualization",
