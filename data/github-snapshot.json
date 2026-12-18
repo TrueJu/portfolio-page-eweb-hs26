@@ -1,5 +1,5 @@
 {
-  "fetchedAt": 1796480280000,
+  "fetchedAt": 1797275865412,
   "repos": [
     {
       "name": "assembly",
@@ -40,6 +40,23 @@
       },
       "mainLanguage": "JavaScript",
       "bytes": 5345
+    },
+    {
+      "name": "floorwalker",
+      "description": "Floorwalker, the GenAI Hypercare Assistant: MVP of a BFH SAI1 group project",
+      "url": "https://github.com/TrueJu/floorwalker",
+      "homepage": null,
+      "createdAt": "2026-12-11T18:57:33Z",
+      "pushedAt": "2026-12-13T21:10:09Z",
+      "languages": {
+        "Python": 303348,
+        "TypeScript": 61501,
+        "Dockerfile": 3826,
+        "CSS": 1472,
+        "HTML": 1450
+      },
+      "mainLanguage": "Python",
+      "bytes": 371597
     },
     {
       "name": "gedcom-parser",

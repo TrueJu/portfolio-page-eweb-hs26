@@ -1,5 +1,13 @@
 [
   {
+    "repo": "floorwalker",
+    "title": "Floorwalker",
+    "context": "Gruppenprojekt zu viert, BFH 2026",
+    "tech": ["Python", "FastAPI", "React"],
+    "text": "Ein Assistent für die ersten Wochen nach einer IT-Einführung in einer Schweizer Pflegeorganisation. Er beantwortet Fragen von Mitarbeitenden nur aus den Unterlagen der Einführung, nennt die verwendeten Einträge und gibt die Frage ans Projektteam weiter, statt zu raten.",
+    "demo": null
+  },
+  {
     "repo": "sorting_visualization",
     "image": { "alt": "Startseite der Anwendung mit Bubble Sort, Quicksort und Merge Sort zur Auswahl", "width": 800, "height": 500 },
     "title": "Sortieralgorithmen zum Zuschauen",
